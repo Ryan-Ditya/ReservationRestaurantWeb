@@ -15,9 +15,10 @@ app.use(express.urlencoded({extended:true}))
 app.use(express.static(path.join(__dirname, 'public')))
 app.use(appRoute)
 
-app.get('/', function (req, res) {
-  res.send('Hello World')
-})
+// untuk handle saat user mengakses url yg tidak tersedia
+app.use((req, res) => {
+  res.status(404).send('404 Not Found');
+});
 
 app.listen(port, () => {
   console.log(`app listening at http://localhost:${port}`)

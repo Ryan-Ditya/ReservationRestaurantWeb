@@ -13,7 +13,7 @@ const isLoggedIn = (req, res, next) => {
     }
 }
 
-// middleware untuk otorisasi admin
+// middleware manual untuk otorisasi admin
 const isAdmin = (req, res, next) => {
     let user = req.session.user || ""
     if (user && user.isAdmin) {
